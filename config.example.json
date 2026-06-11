@@ -1,0 +1,9 @@
+{
+  "apiKey": "",
+  "model": "claude-sonnet-4-6",
+  "maxTokens": 1024,
+  "seats": {
+    "white": { "systemPrompt": null },
+    "black": { "systemPrompt": null }
+  }
+}

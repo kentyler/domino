@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>domino</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <div class="title">domino</div>
+    <div class="header-controls">
+      <span id="move-count"></span>
+      <span id="seat-label" class="seat-indicator white">White</span>
+    </div>
+  </header>
+
+  <div id="board" data-active="white">
+    <div id="white-pane" class="pane active">
+      <div class="pane-header">white</div>
+      <div id="white-log" class="pane-log"></div>
+    </div>
+    <div id="black-pane" class="pane inactive">
+      <div class="pane-header">black</div>
+      <div id="black-log" class="pane-log"></div>
+    </div>
+  </div>
+
+  <div id="composer">
+    <div class="composer-row">
+      <textarea id="prompt-input" rows="1" placeholder="Your instruction for this seat..."></textarea>
+      <button id="play-btn">Play move</button>
+    </div>
+    <div class="button-row">
+      <span id="turn-label" class="turn-label">White's move</span>
+      <button id="turn-btn">Turn the board</button>
+      <span class="spacer"></span>
+      <button id="export-md-btn">Export .md</button>
+      <button id="export-json-btn">Export .json</button>
+      <button id="settings-btn">Settings</button>
+      <button id="clear-btn">New game</button>
+    </div>
+  </div>
+
+  <!-- Setup dialog (first-run) -->
+  <div id="setup-dialog" class="hidden">
+    <div class="setup-card">
+      <h2>domino &mdash; setup</h2>
+      <form id="setup-form">
+        <label for="api-key-input">Anthropic API key</label>
+        <input type="password" id="api-key-input" placeholder="sk-ant-..." required autocomplete="off">
+        <label for="model-input">Model (optional)</label>
+        <input type="text" id="model-input" placeholder="claude-sonnet-4-6">
+        <div id="setup-error"></div>
+        <button type="submit" id="setup-btn">Save & Start</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
